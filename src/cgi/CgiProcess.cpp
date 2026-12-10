@@ -165,10 +165,9 @@ bool CgiProcess::tryReap()
         return true;
     int status = 0;
     pid_t result = waitpid(_pid, &status, WNOHANG);
-    if (result == 0)
-        return false;
-    _reaped = true;
-    return true;
+    if (result == _pid)
+        _reaped = true;
+    return _reaped;
 }
 
 void CgiProcess::waitBlocking()

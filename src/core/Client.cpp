@@ -289,10 +289,11 @@ void Client::startResponse(HttpResponse response, bool keepAlive, time_t now)
         response = ErrorPages::build(500, server);
     }
     bool headOnly = _parser.request().method() == "HEAD";
-    if (headOnly)
+    bool noBody = headOnly || response.status() == 204 || response.status() == 304;
+    if (noBody)
         closeFileBody();
     _outBuffer = response.serializeHead(keepAlive);
-    if (!headOnly && !response.hasFileBody())
+    if (!noBody && !response.hasFileBody())
         _outBuffer += response.body();
     _outOffset = 0;
     _keepAlive = keepAlive;
