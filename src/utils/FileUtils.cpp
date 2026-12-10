@@ -68,10 +68,12 @@ namespace FileUtils
         std::ifstream file(path.c_str(), std::ios::in | std::ios::binary);
         if (!file)
             return false;
-        std::string content(size, '\0');
-        if (size > 0 && !file.read(&content[0], static_cast<std::streamsize>(size)))
+        out.assign(size, '\0');
+        if (size > 0 && !file.read(&out[0], static_cast<std::streamsize>(size)))
+        {
+            out.clear();
             return false;
-        out = content;
+        }
         return true;
     }
 

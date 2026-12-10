@@ -45,10 +45,9 @@ namespace
 
 namespace CgiEnvironment
 {
-    std::vector<std::string> build(const HttpRequest& request, const Route& route,
-                                   const std::string& scriptPath, const ConnectionInfo& connection)
+    std::vector<std::string> build(const HttpRequest& request, const std::string& scriptPath,
+                                   const ConnectionInfo& connection)
     {
-        (void)route;
         std::vector<std::string> environment;
         add(environment, "GATEWAY_INTERFACE", "CGI/1.1");
         add(environment, "SERVER_SOFTWARE", kServerSoftware);
@@ -73,7 +72,8 @@ namespace CgiEnvironment
         for (std::map<std::string, std::string>::const_iterator it = headers.begin();
              it != headers.end(); ++it)
         {
-            if (it->first != "content-type" && it->first != "content-length")
+            if (it->first != "content-type" && it->first != "content-length"
+                && it->first != "proxy")
                 add(environment, headerVariable(it->first), it->second);
         }
         return environment;

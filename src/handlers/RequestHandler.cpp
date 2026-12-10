@@ -96,7 +96,7 @@ namespace
             job.scriptPath = target;
             job.workingDirectory = PathUtils::parentDirectory(target);
             job.bodyPath = request.bodyPath();
-            job.environment = CgiEnvironment::build(request, route, target, connection);
+            job.environment = CgiEnvironment::build(request, target, connection);
             result = HandlerResult::fromCgi(job);
         }
         return true;
