@@ -24,11 +24,11 @@ const int    kMaxGeneratedNameAttempts   = 1000;
 const size_t kMaxFileNameLength          = 255;
 
 const int    kPollTimeoutMs              = 1000;
-const int    kRequestTimeoutSec          = 30;
+const int    kRequestTimeoutSec          = 60;
 const int    kKeepAliveTimeoutSec        = 30;
-const int    kSendTimeoutSec             = 30;
-const int    kCgiIdleTimeoutSec          = 10;
-const int    kCgiMaxRuntimeSec           = 60;
+const int    kSendTimeoutSec             = 120;
+const int    kCgiIdleTimeoutSec          = 60;
+const int    kCgiMaxRuntimeSec           = 180;
 const int    kLingerTimeoutSec           = 2;
 const int    kChildFdCloseLimit          = 1024;
 
