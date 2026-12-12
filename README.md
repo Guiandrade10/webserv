@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by gude-and, jde-carv, jose-vda*
+*This project has been created as part of the 42 curriculum by gude-and, jde-carv*
 
 # webserv
 
@@ -106,7 +106,7 @@ AI was mainly used to support the learning process, clarify technical concepts, 
 - **DELETE**: `204 No Content`; directories are never removed.
 - **CGI**: chosen by file extension; full environment (`REQUEST_METHOD`, `QUERY_STRING`,
   `CONTENT_LENGTH`, `PATH_INFO`, every header as `HTTP_*`...); the body is given de-chunked on
-  stdin; the output is read through `poll()`; `502` for invalid output, `504` after 10 s without
+  stdin; the output is read through `poll()`; `502` for invalid output, `504` after 60 s without
   output; processes are always reaped (no zombies).
 - **Configuration**: several servers and ports, virtual hosts (`server_name`), routes with
   their own root, redirects, body limits, allowed methods, custom error pages; every error in a
