@@ -19,6 +19,5 @@ print("<h1>%s form.py</h1><ul>" % html.escape(method))
 for name, value in fields:
     print("<li>%s = %s</li>" % (html.escape(name), html.escape(value)))
 print("</ul>")
-print("<form method=\"post\" action=\"/cgi-bin/form.py\">"
-      " <button type=\"submit\">POST</button></form>")
+print("<p><a href=\"/cgi.html\">Back to the forms</a></p>")
 print("</body></html>")
