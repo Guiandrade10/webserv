@@ -402,17 +402,21 @@ void ConfigParser::parseReturn(LocationConfig& location, const Directive& direct
 
 void ConfigParser::parseCgi(LocationConfig& location, const Directive& directive) const
 {
-    checkArgumentCount(directive, 2, 2);
+    checkArgumentCount(directive, 1, 2);
     const std::string& extension = directive.args[0];
     if (extension.size() < 2 || extension[0] != '.' || extension.find('/') != std::string::npos)
         fail(directive.line, "invalid cgi extension " + quote(extension)
-             + " (must start with '.', like .py)");
-    std::string interpreter = resolvePath(directive, directive.args[1]);
-    if (!FileUtils::isRegularFile(interpreter) || !FileUtils::isExecutable(interpreter))
-        fail(directive.line, "cgi interpreter is not an executable file: "
-             + quote(directive.args[1]) + " (resolved to " + interpreter + ")");
+             + " (must start with '.', like .cgi)");
+    std::string interpreter;
+    if(directive.args.size() == 2)
+    {
+        interpreter = resolvePath(directive, directive.args[1]);
+        if (!FileUtils::isRegularFile(interpreter) || !FileUtils::isExecutable(interpreter))
+            fail(directive.line, "cgi interpreter is not an executable file: "
+                + quote(directive.args[1]) + " (resolved to " + interpreter + ")");
+    }
     if (!location.addCgiHandler(extension, interpreter))
-        fail(directive.line, "cgi extension " + quote(extension) + " is repeated");
+            fail(directive.line, "cgi extension " + quote(extension) + " is repeated");
 }
 
 void ConfigParser::parseErrorPage(ServerDraft& draft, const Directive& directive) const

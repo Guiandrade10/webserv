@@ -89,6 +89,8 @@ namespace
             result = HandlerResult::fromResponse(ErrorPages::build(404, route.server));
         else if (!FileUtils::isRegularFile(target))
             result = HandlerResult::fromResponse(ErrorPages::build(403, route.server));
+        else if(interpreter->empty() && (!FileUtils::isExecutable(target)))
+            result = HandlerResult::fromResponse(ErrorPages::build(403, route.server));
         else
         {
             CgiJob job;

@@ -64,8 +64,13 @@ bool CgiProcess::openPipeAndOutput(int pipeFds[2])
 bool CgiProcess::start(const CgiJob& job, int highestFd, time_t now)
 {
     std::vector<std::string> arguments;
-    arguments.push_back(job.interpreter);
-    arguments.push_back(job.scriptPath);
+    if(job.interpreter.empty())
+        arguments.push_back(job.scriptPath);
+    else
+    {
+        arguments.push_back(job.interpreter);
+        arguments.push_back(job.scriptPath);
+    }
     std::vector<char*> argv = toCStrings(arguments);
     std::vector<char*> envp = toCStrings(job.environment);
     int pipeFds[2];
