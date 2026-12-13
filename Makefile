@@ -3,6 +3,8 @@ CXX       := c++
 CXXFLAGS  := -Wall -Wextra -Werror -std=c++98
 CPPFLAGS  := -I src -MMD -MP
 OBJ_DIR   := obj
+CGI_SRCS  := www/cgi-bin/hello.c
+CGI_BINS  := $(CGI_SRCS:.c=.cgi)
 
 SRCS      := src/main.cpp \
              src/cgi/CgiEnvironment.cpp \
@@ -38,7 +40,10 @@ SRCS      := src/main.cpp \
 OBJS      := $(SRCS:%.cpp=$(OBJ_DIR)/%.o)
 DEPS      := $(OBJS:.o=.d)
 
-all: $(NAME)
+www/cgi-bin/%.cgi: www/cgi-bin/%.c
+	cc -Wall -Wextra -Werror -std=c89 -pedantic $< -o $@
+
+all: $(NAME) $(CGI_BINS)
 
 $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
@@ -51,7 +56,7 @@ clean:
 	rm -rf $(OBJ_DIR)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME) $(CGI_BINS)
 
 re: fclean all
 
